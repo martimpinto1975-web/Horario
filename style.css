@@ -1,0 +1,198 @@
+/* ================= BASE ================= */
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Inter,system-ui;
+  background:radial-gradient(circle at 20% 20%, #1e293b, #020617 70%);
+  color:#e5e7eb;
+  overflow:hidden;
+}
+
+/* ================= APP ================= */
+.app{
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+}
+
+/* ================= TOP BAR (MOBILE) ================= */
+.sidebar{
+  display:flex;
+  flex-direction:column;
+  padding:12px;
+  gap:10px;
+  background:rgba(15,23,42,0.9);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.sidebar h2{
+  font-size:16px;
+}
+
+/* inputs */
+.sidebar input{
+  padding:12px;
+  border-radius:12px;
+  border:none;
+  background:#020617;
+  color:white;
+}
+
+/* botões */
+.sidebar button{
+  padding:12px;
+  border-radius:12px;
+  border:none;
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+  color:white;
+  font-size:14px;
+}
+
+/* lista de horários */
+.scheduleItem{
+  padding:10px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.05);
+  margin-top:4px;
+}
+
+.scheduleItem.active{
+  background:#22c55e;
+  color:black;
+}
+
+/* ================= CALENDAR ================= */
+.calendar{
+  flex:1;
+  overflow:auto;
+}
+
+/* GRID SCROLL HORIZONTAL */
+.grid{
+  display:grid;
+  grid-template-columns:70px repeat(7,120px);
+  gap:8px;
+  padding:12px;
+  min-width:900px;
+}
+
+/* headers */
+.header{
+  text-align:center;
+  font-size:12px;
+  opacity:0.6;
+}
+
+/* hora */
+.hourLabel{
+  font-size:12px;
+  display:flex;
+  justify-content:space-between;
+}
+
+/* células */
+.hour{
+  min-height:80px;
+  border-radius:18px;
+  padding:10px;
+  font-size:13px;
+
+  background:rgba(255,255,255,0.04);
+  backdrop-filter:blur(12px);
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  transition:all 0.25s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+.hour:hover::before{
+  opacity:1;
+}
+
+/* toque (mobile) */
+.hour:active{
+  transform:scale(0.97);
+}
+
+/* hover (desktop fallback) */
+.hour:hover{
+  transform:scale(1.03);
+}
+
+/* destacadas */
+.highlighted{
+  background:linear-gradient(135deg, rgba(250,204,21,0.15), rgba(234,179,8,0.05));
+  border:1px solid rgba(250,204,21,0.6);
+  box-shadow:0 0 20px rgba(250,204,21,0.25);
+}
+
+/* horas passadas */
+.past-hour{
+  opacity:0.25;
+}
+
+/* ================= BOTTOM PANEL ================= */
+.highlighted{
+  background:linear-gradient(135deg, rgba(250,204,21,0.15), rgba(234,179,8,0.05));
+  border:1px solid rgba(250,204,21,0.6);
+  box-shadow:0 0 20px rgba(250,204,21,0.25);
+}
+
+/* items */
+.highlightClone{
+  min-width:150px;
+  padding:12px;
+  border-radius:14px;
+
+  background:linear-gradient(145deg,#020617,#0f172a);
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  transition:0.25s;
+}
+
+.highlightClone:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* ================= DESKTOP ================= */
+@media(min-width:900px){
+
+  .app{
+    flex-direction:row;
+  }
+
+  .sidebar{
+    width:260px;
+    height:100%;
+  }
+
+  .highlightPanel{
+    position:static;
+    width:260px;
+    height:auto;
+    flex-direction:column;
+  }
+
+  .grid{
+    grid-template-columns:80px repeat(7,1fr);
+    min-width:unset;
+  }
+
+  .hour{
+    min-height:60px;
+  }
+}
+
+::selection{
+  background:#facc15;
+  color:black;
+}

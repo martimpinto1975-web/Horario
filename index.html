@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Horários</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+
+<title>Horários</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+<h2>Horários</h2>
+
+<input id="scheduleName" placeholder="Nome do horário">
+<button id="createSchedule">Criar</button>
+<button id="deleteSchedule">Apagar</button>
+
+<input id="newHour" placeholder="Nova hora">
+<button id="addHourBtn">Adicionar Hora</button>
+
+<button onclick="exportPDF()">Exportar PDF</button>
+
+<label><input type="checkbox" id="pastToggle"> Horas passadas</label>
+<label><input type="checkbox" id="darkToggle"> Dark Mode</label>
+
+<div id="scheduleList"></div>
+
+<h3>Cor</h3>
+<input type="color" id="cellColor">
+<button id="clearColor">Remover Cor</button>
+
+</aside>
+
+<main class="calendar">
+<div class="grid" id="grid"></div>
+</main>
+
+<div class="highlightPanel" id="highlightPanel">
+<h3>Destacados</h3>
+</div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
